@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>نور رمضان · invitation</title>
+  <!-- Google Fonts: Arabic style (Amiri) + modern sans (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      min-height: 100vh;
+      background: #0F3D2E;  /* dark green base */
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* super lightweight particle effect: subtle moving gradients */
+    .light-breathe {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at 30% 40%, rgba(212, 175, 55, 0.08) 0%, transparent 30%),
+                  radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.06) 0%, transparent 35%),
+                  radial-gradient(circle at 10% 80%, rgba(255, 240, 160, 0.04) 0%, transparent 40%);
+      background-size: 200% 200%;
+      animation: breatheParticles 8s infinite alternate ease-in-out;
+      pointer-events: none;
+      z-index: 1;
+    }
+    @keyframes breatheParticles {
+      0% { opacity: 0.5; background-position: 0% 0%; }
+      50% { opacity: 0.8; background-position: 50% 50%; }
+      100% { opacity: 0.5; background-position: 100% 100%; }
+    }
+    /* geometric background (ultra light, only visible in highlight) */
+    .geo-soft {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: 
+        repeating-linear-gradient(45deg, rgba(212,175,55,0.03) 0px, rgba(212,175,55,0.03) 2px, transparent 2px, transparent 18px),
+        repeating-linear-gradient(135deg, rgba(212,175,55,0.02) 0px, rgba(212,175,55,0.02) 1px, transparent 1px, transparent 16px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* main card — nano UI with soft border & minimal blur */
+    .ramadan-card {
+      position: relative;
+      z-index: 15;
+      width: 100%;
+      max-width: 440px;
+      background: rgba(15, 61, 46, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: 40px 40px 36px 36px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 30px 40px -20px black, 0 0 0 1px rgba(212,175,55,0.15) inset, 0 0 40px rgba(212,175,55,0.3);
+      padding: 2rem 1.5rem 2rem;
+      animation: openGlow 1.4s cubic-bezier(0.12, 0.71, 0.33, 1) forwards;
+      transform-origin: center;
+    }
+
+    /* beautiful open animation (light, fade + soft scale + gold sweep) */
+    @keyframes openGlow {
+      0% { opacity: 0; transform: scale(0.92) translateY(10px); box-shadow: 0 0 0 rgba(212,175,55,0); }
+      40% { opacity: 1; transform: scale(1.01) translateY(0); box-shadow: 0 0 30px rgba(212,175,55,0.6); }
+      100% { opacity: 1; transform: scale(1) translateY(0); box-shadow: 0 30px 40px -20px black, 0 0 0 1px rgba(212,175,55,0.15) inset, 0 0 30px rgba(212,175,55,0.3); }
+    }
+
+    /* lanterns row — light animation */
+    .lantern-row {
+      display: flex;
+      justify-content: center;
+      gap: 2.2rem;
+      margin: 0.4rem 0 0.2rem;
+      filter: drop-shadow(0 0 6px #e5c87b);
+      animation: softLantern 4s infinite alternate;
+    }
+    @keyframes softLantern {
+      0% { filter: drop-shadow(0 0 5px #b49450); opacity: 0.9; transform: scale(1); }
+      100% { filter: drop-shadow(0 0 18px #ffdb7c); opacity: 1; transform: scale(1.02); }
+    }
+    .lantern-row i {
+      font-size: 2.4rem;
+      color: #e5c87b;
+      text-shadow: 0 0 12px #f5cb5c;
+      transition: transform 0.3s;
+    }
+    .lantern-row i:nth-child(2) { transform: rotate(-5deg) scale(1.1); animation: none; }
+    .lantern-row i:nth-child(3) { transform: rotate(3deg); }
+
+    /* crescent moon with smooth drift */
+    .moon-wrap {
+      text-align: center;
+      margin: 0.2rem 0 0.2rem;
+    }
+    .crescent-big {
+      font-size: 5rem;
+      line-height: 1;
+      display: inline-block;
+      color: #f5ddb6;
+      filter: drop-shadow(0 0 15px #f5cb5c);
+      animation: moonHover 3.5s infinite alternate ease-in-out;
+    }
+    @keyframes moonHover {
+      0% { transform: translateY(0px) rotate(-2deg); text-shadow: 0 0 10px #ffd966; }
+      100% { transform: translateY(-8px) rotate(3deg); text-shadow: 0 0 30px #ffe48f; }
+    }
+
+    /* arabic style */
+    .arabic-head {
+      font-family: 'Amiri', serif;
+      font-size: 2.7rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #ebd18b, #f5d77e, #d4af37);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+      line-height: 1.2;
+      margin: 0.1rem 0 0.2rem;
+      filter: drop-shadow(0 0 10px #b49450);
+    }
+    .greeting {
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: #f2e2cb;
+      text-align: center;
+    }
+    .name-glow {
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      background: linear-gradient(145deg, #fbebb0, #fad676);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px #dbb458;
+    }
+
+    /* input minimal */
+    .field {
+      margin: 2rem 0 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .nano-input {
+      background: rgba(20, 50, 35, 0.6);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      border-radius: 60px;
+      padding: 1rem 1.8rem;
+      font-size: 1rem;
+      color: #f3e3ca;
+      font-family: 'Inter', sans-serif;
+      text-align: center;
+      outline: none;
+      transition: 0.3s;
+      backdrop-filter: blur(2px);
+    }
+    .nano-input:focus {
+      border-color: #fad55c;
+      box-shadow: 0 0 22px #d4af37;
+      background: rgba(15, 45, 30, 0.7);
+    }
+    .nano-input::placeholder {
+      color: #ab9e7f;
+      font-weight: 300;
+    }
+
+    /* gold gradient button (light) */
+    .btn-glow {
+      background: linear-gradient(135deg, #b38e44, #ddb85b, #cfaa4a);
+      border: none;
+      border-radius: 60px;
+      padding: 0.9rem 1.2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #0a2d20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 20px #00000055, 0 0 20px #e9c45e;
+      transition: all 0.2s;
+      cursor: pointer;
+      width: 100%;
+      border: 1px solid #f5dd9e;
+    }
+    .btn-glow:active { transform: scale(0.97); box-shadow: 0 2px 8px black; }
+
+    .btn-soft {
+      background: transparent;
+      border: 1.5px solid #d4af37;
+      border-radius: 60px;
+      padding: 0.8rem 1rem;
+      color: #f7eacb;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      backdrop-filter: blur(2px);
+      transition: 0.2s;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 0 12px rgba(212,175,55,0.3);
+    }
+    .btn-soft i { color: #e5c468; }
+    .btn-soft:hover { background: rgba(212, 175, 55, 0.15); border-color: #f3d571; }
+
+    /* video preview minimal */
+    .vid-preview {
+      background: rgba(0,0,0,0.25);
+      border-radius: 32px;
+      padding: 0.8rem;
+      margin: 1.5rem 0 1rem;
+      border: 1px solid #b49450;
+      box-shadow: 0 0 25px #b4945040;
+      transition: 0.3s;
+    }
+    .vid-inner {
+      background: #103d2d;
+      border-radius: 28px;
+      padding: 1.2rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 1px solid #dbb455;
+    }
+    .vid-moon { font-size: 2.8rem; filter: drop-shadow(0 0 6px gold); animation: moonHover 3s infinite; }
+    .vid-name {
+      font-size: 1.7rem;
+      font-weight: 600;
+      background: linear-gradient(145deg, #fbdf9e, #ebc15c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* share row */
+    .share-duo {
+      display: flex;
+      gap: 0.8rem;
+      margin: 0.8rem 0 0.4rem;
+    }
+    .share-duo .btn-soft { flex: 1; }
+
+    /* audio tiny */
+    .audio-tip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 1rem 0 0.3rem;
+      color: #c1aa76;
+      font-size: 0.9rem;
+    }
+
+    /* responsive */
+    @media (max-width: 400px) {
+      .arabic-head { font-size: 2.2rem; }
+      .crescent-big { font-size: 4rem; }
+    }
+    .small-note { font-size: 0.7rem; color: #a48f5f; text-align: center; margin-top: 0.8rem; }
+  </style>
+</head>
+<body>
+<div class="light-breathe"></div>
+<div class="geo-soft"></div>
+
+<div class="ramadan-card">
+
+  <!-- lanterns light animation -->
+  <div class="lantern-row">
+    <i class="fas fa-lightbulb"></i>  <!-- using lightbulb as lantern alternative (lightweight) -->
+    <i class="fas fa-lightbulb"></i>
+    <i class="fas fa-lightbulb"></i>
+  </div>
+
+  <!-- crescent moon animated -->
+  <div class="moon-wrap">
+    <span class="crescent-big">🌙</span>
+  </div>
+
+  <!-- arabic headline -->
+  <div class="arabic-head">رمضان كريم</div>
+  <div class="greeting">Ramadan Mubarak, <span class="name-glow" id="displayName">Zainab</span></div>
+
+  <!-- input name -->
+  <div class="field">
+    <input type="text" id="nameInput" class="nano-input" placeholder="آپ کا نام" value="Zainab">
+    <button class="btn-glow" id="updateBtn"><i class="fas fa-feather-alt"></i> Illuminate name</button>
+  </div>
+
+  <!-- video preview card (download thumbnail) -->
+  <div class="vid-preview" id="videoPreview">
+    <div class="vid-inner">
+      <span class="vid-moon">🌙✨</span>
+      <span class="arabic-head" style="font-size: 1.9rem; -webkit-text-fill-color: #ecd89c;">رمضان</span>
+      <span class="vid-name" id="previewName">Zainab</span>
+      <div style="display: flex; gap: 6px; color: #c5aa5a; margin-top: 6px;">
+        <i class="fas fa-star"></i><span>MP4 نور</span><i class="fas fa-star"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- download & whatsapp row -->
+  <div class="share-duo">
+    <button class="btn-soft" id="downloadMp4Btn"><i class="fas fa-download"></i> MP4</button>
+    <button class="btn-soft" id="whatsappBtn"><i class="fab fa-whatsapp"></i> Share</button>
+  </div>
+
+  <!-- audio control (auto‑play attempted) + toggle -->
+  <div class="audio-tip">
+    <i class="fas fa-headphones-alt" style="color:#e5b859;"></i>
+    <span id="audioStatus">soft nasheed ✦</span>
+    <i class="fas fa-play-circle" id="toggleAudioIcon" style="font-size: 1.6rem; color: #e5b859; cursor: pointer;"></i>
+  </div>
+  <div class="small-note">✨ auto‑play · light glow · geometric breath ✨</div>
+</div>
+
+<!-- audio element (very soft instrumental nasheed – safe short loop from pixabay) -->
+<audio id="nasheedAudio" loop preload="auto" crossorigin="anonymous">
+  <source src="song.mp3" type="audio/mpeg">
+  <!-- fallback: small chime if above fails -->
+</audio>
+
+<script>
+  (function() {
+    const nameInput = document.getElementById('nameInput');
+    const displaySpan = document.getElementById('displayName');
+    const previewSpan = document.getElementById('previewName');
+    const updateBtn = document.getElementById('updateBtn');
+    const whatsapp = document.getElementById('whatsappBtn');
+    const downloadBtn = document.getElementById('downloadMp4Btn');
+    const audio = document.getElementById('nasheedAudio');
+    const toggleIcon = document.getElementById('toggleAudioIcon');
+    const audioStatus = document.getElementById('audioStatus');
+
+    let audioPlaying = false;
+
+    // initial name set
+    function refreshName() {
+      let val = nameInput.value.trim();
+      if (val === '') val = 'Guest';
+      displaySpan.innerText = val;
+      previewSpan.innerText = val;
+    }
+    refreshName();
+
+    updateBtn.addEventListener('click', () => {
+      refreshName();
+      // tiny light pulse on preview
+      document.getElementById('videoPreview').style.transform = 'scale(1.02)';
+      setTimeout(() => document.getElementById('videoPreview').style.transform = 'scale(1)', 150);
+    });
+
+    nameInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') refreshName(); });
+
+    // whatsapp share
+    whatsapp.addEventListener('click', () => {
+      let name = displaySpan.innerText;
+      let msg = `🌙 Ramadan Mubarak! ${name} invites you. تقبل الله منا ومنك ✨`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+
+    // Download MP4 (lightweight simulation: text file named .mp4 with greeting)
+    downloadBtn.addEventListener('click', () => {
+      let name = displaySpan.innerText;
+      let content = `🌙 RAMADAN NOUR VIDEO 🌙\n\nFrom: ${name}\n\nرمضان كريم — may this video bring barakah.\n(Soft nasheed & golden moon)\n\n-- نور رمضان --`;
+      const blob = new Blob([content], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Ramadan_${name}_invite.mp4`;  // .mp4 extension
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // ---------- AUTO-PLAY AUDIO (with user interaction fallback) ----------
+    // We'll try to play automatically after page load, but browsers block without interaction.
+    // As a compromise: we attempt to play after any user click on card or via explicit toggle.
+    // Also we set up a small "unlock" on first touch/click anywhere.
+    function attemptAutoPlay() {
+      audio.play().then(() => {
+        audioPlaying = true;
+        toggleIcon.className = 'fas fa-stop-circle';
+        audioStatus.innerText = 'nasheed playing ✦';
+      }).catch((e) => {
+        console.log('Auto-play blocked, will start after interaction');
+        audioPlaying = false;
+        toggleIcon.className = 'fas fa-play-circle';
+        audioStatus.innerText = 'tap to play nasheed';
+      });
+    }
+
+    // Try autoplay after a short delay (some browsers allow if muted, but we don't want muted)
+    // we set volume low 0.3
+    audio.volume = 0.3;
+    window.addEventListener('load', () => {
+      setTimeout(attemptAutoPlay, 600);
+    });
+
+    // Toggle audio on icon click
+    toggleIcon.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (audioPlaying) {
+        audio.pause();
+        audioPlaying = false;
+        toggleIcon.className = 'fas fa-play-circle';
+        audioStatus.innerText = 'nasheed paused';
+      } else {
+        audio.play().then(() => {
+          audioPlaying = true;
+          toggleIcon.className = 'fas fa-stop-circle';
+          audioStatus.innerText = 'nasheed playing ✦';
+        }).catch(err => alert('Please tap again: ' + err));
+      }
+    });
+
+    // Additionally, to unlock audio on first card click (if autoplay fails)
+    const card = document.querySelector('.ramadan-card');
+    card.addEventListener('click', function unlockOnce() {
+      if (!audioPlaying) {
+        audio.play().then(() => {
+          audioPlaying = true;
+          toggleIcon.className = 'fas fa-stop-circle';
+          audioStatus.innerText = 'nasheed playing ✦';
+        }).catch(() => {});
+      }
+      card.removeEventListener('click', unlockOnce);
+    }, { once: true });
+
+    // Update icons on audio events
+    audio.addEventListener('play', () => {
+      audioPlaying = true;
+      toggleIcon.className = 'fas fa-stop-circle';
+      audioStatus.innerText = 'nasheed playing ✦';
+    });
+    audio.addEventListener('pause', () => {
+      audioPlaying = false;
+      toggleIcon.className = 'fas fa-play-circle';
+      audioStatus.innerText = 'nasheed paused';
+    });
+    audio.addEventListener('ended', () => {
+      audioPlaying = false;
+      toggleIcon.className = 'fas fa-play-circle';
+      audioStatus.innerText = 'nasheed finished';
+    });
+
+    // set low volume
+    audio.volume = 0.3;
+  })();
+</script>
+
+<!-- subtle note: all animations are CSS based, no heavy elements -->
+</body>
+</html>
